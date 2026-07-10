@@ -159,7 +159,7 @@
                                             <p class="text-sm font-medium text-stone-800 truncate">{{ $item->product->name }}</p>
                                             <p class="text-xs text-stone-500">Qty: {{ $item->quantity }}</p>
                                         </div>
-                                        <span class="text-sm font-medium text-stone-700">${{ number_format($item->product->current_price * $item->quantity, 2) }}</span>
+                                        <span class="text-sm font-medium text-stone-700">₹{{ number_format($item->product->current_price * $item->quantity, 2) }}</span>
                                     </div>
                                 @endif
                             @endforeach
@@ -185,11 +185,11 @@
                     <div class="space-y-2 text-sm">
                         <div class="flex justify-between text-stone-600">
                             <span>Subtotal</span>
-                            <span class="font-medium">${{ number_format($subtotal, 2) }}</span>
+                            <span class="font-medium">₹{{ number_format($subtotal, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-stone-600">
                             <span>Tax (10%)</span>
-                            <span class="font-medium">${{ number_format($tax, 2) }}</span>
+                            <span class="font-medium">₹{{ number_format($tax, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-stone-600">
                             <span>Shipping</span>
@@ -198,7 +198,7 @@
                         <hr class="border-stone-200">
                         <div class="flex justify-between text-stone-800 pt-1">
                             <span class="text-base font-semibold">Total</span>
-                            <span class="text-xl font-bold text-amber-700">${{ number_format($total, 2) }}</span>
+                            <span class="text-xl font-bold text-amber-700">₹{{ number_format($total, 2) }}</span>
                         </div>
                     </div>
 

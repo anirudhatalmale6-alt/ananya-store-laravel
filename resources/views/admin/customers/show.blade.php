@@ -51,7 +51,7 @@
 
                     <div class="pt-4 border-t border-gray-200">
                         <dt class="text-xs font-medium text-gray-500 uppercase">Total Spent</dt>
-                        <dd class="mt-1 text-2xl font-bold text-gray-900">${{ number_format($totalSpent, 2) }}</dd>
+                        <dd class="mt-1 text-2xl font-bold text-gray-900">₹{{ number_format($totalSpent, 2) }}</dd>
                     </div>
                 </dl>
             </div>
@@ -95,7 +95,7 @@
                                             {{ ucfirst($order->status) }}
                                         </span>
                                     </td>
-                                    <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">${{ number_format($order->total, 2) }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">₹{{ number_format($order->total, 2) }}</td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <a href="{{ route('admin.orders.show', $order) }}" class="text-indigo-600 hover:text-indigo-700 font-medium">View</a>
                                     </td>

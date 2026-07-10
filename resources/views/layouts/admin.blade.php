@@ -21,8 +21,9 @@
         <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-gray-800 text-white transform -translate-x-full lg:translate-x-0 lg:static lg:inset-auto transition-transform duration-200 ease-in-out flex flex-col">
             {{-- Logo / Store Name --}}
             <div class="flex items-center justify-between h-16 px-6 bg-gray-900">
-                <a href="{{ route('admin.dashboard') }}" class="text-xl font-bold text-white tracking-wide">
-                    {{ config('app.name', 'EcomStore') }}
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
+                    <img src="{{ asset('img/logo-ananya.png') }}" alt="Ananya" class="h-8 w-auto max-w-[150px] object-contain bg-white/95 rounded px-1.5 py-1">
+                    <span class="text-[10px] tracking-[0.25em] text-gray-400 uppercase">Admin</span>
                 </a>
                 <button class="lg:hidden text-gray-400 hover:text-white" onclick="toggleSidebar()">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -37,6 +37,13 @@ Route::delete('/cart/{cartItem}', [CartController::class, 'remove'])->name('cart
 
 Route::middleware('auth')->group(function () {
 
+    // Role-aware dashboard entry point (used by Breeze scaffolding + navigation).
+    Route::get('/dashboard', function () {
+        return auth()->user()?->isAdmin()
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('customer.dashboard');
+    })->name('dashboard');
+
     // Checkout
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');

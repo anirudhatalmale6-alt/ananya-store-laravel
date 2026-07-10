@@ -68,7 +68,7 @@
                             <div class="md:col-span-2 text-center">
                                 <span class="md:hidden text-xs text-stone-500 font-medium">Price: </span>
                                 @if($item->product)
-                                    <span class="text-sm font-medium text-stone-700">${{ number_format($item->product->current_price, 2) }}</span>
+                                    <span class="text-sm font-medium text-stone-700">₹{{ number_format($item->product->current_price, 2) }}</span>
                                 @endif
                             </div>
 
@@ -97,7 +97,7 @@
                             <div class="md:col-span-1 text-right">
                                 <span class="md:hidden text-xs text-stone-500 font-medium">Total: </span>
                                 @if($item->product)
-                                    <span class="text-sm font-bold text-stone-800">${{ number_format($item->product->current_price * $item->quantity, 2) }}</span>
+                                    <span class="text-sm font-bold text-stone-800">₹{{ number_format($item->product->current_price * $item->quantity, 2) }}</span>
                                 @endif
                             </div>
 
@@ -147,16 +147,16 @@
                     <div class="space-y-3 text-sm">
                         <div class="flex justify-between text-stone-600">
                             <span>Subtotal</span>
-                            <span class="font-medium">${{ number_format($subtotal, 2) }}</span>
+                            <span class="font-medium">₹{{ number_format($subtotal, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-stone-600">
                             <span>Estimated Tax (10%)</span>
-                            <span class="font-medium">${{ number_format($tax, 2) }}</span>
+                            <span class="font-medium">₹{{ number_format($tax, 2) }}</span>
                         </div>
                         <hr class="border-stone-200">
                         <div class="flex justify-between text-stone-800">
                             <span class="text-base font-semibold">Total</span>
-                            <span class="text-base font-bold">${{ number_format($total, 2) }}</span>
+                            <span class="text-base font-bold">₹{{ number_format($total, 2) }}</span>
                         </div>
                     </div>
 

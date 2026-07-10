@@ -13,27 +13,35 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // ---- Accounts ----
         User::create([
-            'name' => 'Admin',
-            'email' => 'admin@store.com',
+            'name' => 'Store Admin',
+            'email' => 'admin@ananya.com',
             'password' => Hash::make('admin123'),
             'role' => 'admin',
         ]);
 
         User::create([
-            'name' => 'John Customer',
-            'email' => 'customer@store.com',
+            'name' => 'Priya Sharma',
+            'email' => 'customer@ananya.com',
             'password' => Hash::make('customer123'),
             'role' => 'customer',
+            'phone' => '+91 98765 43210',
+            'address' => '12, Anna Nagar',
+            'city' => 'Chennai',
+            'state' => 'Tamil Nadu',
+            'zip' => '600040',
+            'country' => 'India',
         ]);
 
+        // ---- Categories (matches the Ananya storefront) ----
         $categories = [
-            ['name' => 'Kitchen Utensils', 'description' => 'Essential kitchen tools and utensils for everyday cooking'],
-            ['name' => 'Brass Statues', 'description' => 'Handcrafted brass statues and figurines'],
-            ['name' => 'Cookware', 'description' => 'Pots, pans, and cooking vessels'],
-            ['name' => 'Brass Decor', 'description' => 'Decorative brass items for home'],
-            ['name' => 'Storage & Organization', 'description' => 'Kitchen storage containers and organizers'],
-            ['name' => 'Brass Pooja Items', 'description' => 'Traditional brass items for worship'],
+            ['name' => 'Kitchen Appliances', 'description' => 'Mixers, grinders & modern kitchen machines'],
+            ['name' => 'Brass Statues', 'description' => 'Handcrafted brass idols & figurines'],
+            ['name' => 'Temple Items', 'description' => 'Diyas, lamps & pooja essentials'],
+            ['name' => 'Hotel Kitchen', 'description' => 'Commercial-grade kitchen equipment'],
+            ['name' => 'Sowbhagya Brand', 'description' => 'Genuine Sowbhagya appliances'],
+            ['name' => 'Cookware & Utensils', 'description' => 'Everyday cookware & serving ware'],
         ];
 
         foreach ($categories as $cat) {
@@ -45,29 +53,26 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        // ---- Products (INR pricing, mirrors the live demo catalog) ----
         $products = [
-            ['category' => 'Kitchen Utensils', 'name' => 'Stainless Steel Spatula Set', 'price' => 24.99, 'stock' => 50, 'description' => 'Set of 3 premium stainless steel spatulas', 'is_featured' => true],
-            ['category' => 'Kitchen Utensils', 'name' => 'Wooden Spoon Collection', 'price' => 18.99, 'stock' => 35, 'description' => 'Handmade wooden spoons set of 5'],
-            ['category' => 'Kitchen Utensils', 'name' => 'Chef Knife Set', 'price' => 89.99, 'sale_price' => 69.99, 'stock' => 20, 'description' => 'Professional 5-piece chef knife set', 'is_featured' => true],
-            ['category' => 'Kitchen Utensils', 'name' => 'Silicone Baking Tools', 'price' => 32.99, 'stock' => 40, 'description' => 'Heat-resistant silicone baking tool set'],
-            ['category' => 'Brass Statues', 'name' => 'Brass Ganesha Statue', 'price' => 149.99, 'stock' => 15, 'description' => 'Hand-carved brass Lord Ganesha statue, 12 inches', 'is_featured' => true],
-            ['category' => 'Brass Statues', 'name' => 'Dancing Nataraja', 'price' => 199.99, 'sale_price' => 179.99, 'stock' => 8, 'description' => 'Exquisite brass Nataraja dancing Shiva statue'],
-            ['category' => 'Brass Statues', 'name' => 'Brass Buddha Meditation', 'price' => 129.99, 'stock' => 12, 'description' => 'Serene meditating Buddha in solid brass', 'is_featured' => true],
-            ['category' => 'Brass Statues', 'name' => 'Brass Horse Figurine', 'price' => 89.99, 'stock' => 18, 'description' => 'Galloping horse figurine in polished brass'],
-            ['category' => 'Cookware', 'name' => 'Cast Iron Skillet 12"', 'price' => 45.99, 'stock' => 25, 'description' => 'Pre-seasoned 12-inch cast iron skillet'],
-            ['category' => 'Cookware', 'name' => 'Non-Stick Pan Set', 'price' => 79.99, 'sale_price' => 64.99, 'stock' => 30, 'description' => '3-piece non-stick frying pan set', 'is_featured' => true],
-            ['category' => 'Cookware', 'name' => 'Stainless Steel Pressure Cooker', 'price' => 59.99, 'stock' => 22, 'description' => '5-liter stainless steel pressure cooker'],
-            ['category' => 'Cookware', 'name' => 'Copper Bottom Kadai', 'price' => 34.99, 'stock' => 28, 'description' => 'Traditional copper bottom kadai for Indian cooking'],
-            ['category' => 'Brass Decor', 'name' => 'Brass Wall Hanging Plate', 'price' => 59.99, 'stock' => 20, 'description' => 'Decorative engraved brass plate for wall display'],
-            ['category' => 'Brass Decor', 'name' => 'Brass Candle Holder Set', 'price' => 44.99, 'stock' => 25, 'description' => 'Pair of ornate brass candle holders'],
-            ['category' => 'Brass Decor', 'name' => 'Antique Brass Vase', 'price' => 74.99, 'sale_price' => 64.99, 'stock' => 10, 'description' => 'Vintage-style engraved brass flower vase', 'is_featured' => true],
-            ['category' => 'Storage & Organization', 'name' => 'Stainless Steel Container Set', 'price' => 39.99, 'stock' => 35, 'description' => 'Set of 5 airtight stainless steel containers'],
-            ['category' => 'Storage & Organization', 'name' => 'Spice Box (Masala Dabba)', 'price' => 29.99, 'stock' => 40, 'description' => 'Traditional stainless steel spice box with 7 compartments', 'is_featured' => true],
-            ['category' => 'Storage & Organization', 'name' => 'Bamboo Shelf Organizer', 'price' => 49.99, 'stock' => 15, 'description' => '3-tier bamboo kitchen shelf organizer'],
-            ['category' => 'Brass Pooja Items', 'name' => 'Brass Diya Set', 'price' => 24.99, 'stock' => 50, 'description' => 'Set of 5 traditional brass oil lamps'],
-            ['category' => 'Brass Pooja Items', 'name' => 'Brass Pooja Thali', 'price' => 49.99, 'stock' => 20, 'description' => 'Complete brass pooja thali with accessories', 'is_featured' => true],
-            ['category' => 'Brass Pooja Items', 'name' => 'Brass Bell (Ghanti)', 'price' => 19.99, 'stock' => 45, 'description' => 'Handmade brass prayer bell with clear ring'],
-            ['category' => 'Brass Pooja Items', 'name' => 'Brass Incense Holder', 'price' => 14.99, 'stock' => 55, 'description' => 'Decorative brass incense stick holder'],
+            ['category' => 'Kitchen Appliances', 'name' => 'Sowbhagya Table Top Wet Grinder 2L', 'price' => 8990, 'sale_price' => 6990, 'stock' => 24, 'description' => 'Powerful 150W table-top wet grinder with conical stones for perfectly smooth batter. Ideal for idli & dosa lovers.', 'is_featured' => true],
+            ['category' => 'Kitchen Appliances', 'name' => 'Sowbhagya Mixer Grinder 750W (3 Jars)', 'price' => 5490, 'sale_price' => 4290, 'stock' => 40, 'description' => '750W copper motor mixer grinder with three stainless-steel jars. Handles wet, dry and chutney grinding with ease.', 'is_featured' => true],
+            ['category' => 'Brass Statues', 'name' => 'Brass Standing Ganesha Idol 9"', 'price' => 3499, 'stock' => 15, 'description' => 'Hand-finished antique brass Ganesha idol, 9 inches tall. A serene centerpiece for your home mandir or living room.', 'is_featured' => true],
+            ['category' => 'Brass Statues', 'name' => 'Brass Nataraja Statue 12"', 'price' => 6799, 'sale_price' => 5999, 'stock' => 8, 'description' => 'Intricately detailed brass Nataraja depicting Lord Shiva\'s cosmic dance. Museum-grade casting and hand polish.'],
+            ['category' => 'Brass Statues', 'name' => 'Brass Lakshmi-Ganesha Pair', 'price' => 4299, 'stock' => 20, 'description' => 'Auspicious pair of Lakshmi & Ganesha in solid brass, perfect for Diwali gifting and daily worship.'],
+            ['category' => 'Temple Items', 'name' => 'Traditional Brass Deepam / Diya (Set of 2)', 'price' => 1299, 'sale_price' => 999, 'stock' => 60, 'description' => 'Classic South-Indian brass oil lamps. Beautifully turned stems with a warm, lasting shine.', 'is_featured' => true],
+            ['category' => 'Temple Items', 'name' => 'Kuthu Vilakku Brass Temple Lamp 15"', 'price' => 4999, 'sale_price' => 3999, 'stock' => 12, 'description' => 'Tall standing temple lamp (kuthu vilakku) in heavy brass, 15 inches. Radiates divine ambience during pooja.', 'is_featured' => true],
+            ['category' => 'Temple Items', 'name' => 'Brass Pooja Thali Set (7 Pieces)', 'price' => 2199, 'stock' => 33, 'description' => 'Complete brass pooja thali with kumkum holder, bell, diya, spoon and accessories for daily rituals.'],
+            ['category' => 'Hotel Kitchen', 'name' => 'Commercial Idli Steamer 48 Plates', 'price' => 12999, 'sale_price' => 10999, 'stock' => 6, 'description' => 'Stainless-steel commercial idli steamer, 48-plate capacity. Built for busy hotel & tiffin kitchens.'],
+            ['category' => 'Hotel Kitchen', 'name' => 'Heavy-Duty 3-Burner Gas Range', 'price' => 24999, 'sale_price' => 21999, 'stock' => 4, 'description' => 'Robust three-burner commercial gas range with high-thermal-efficiency burners and a stainless frame.', 'is_featured' => true],
+            ['category' => 'Hotel Kitchen', 'name' => 'Sowbhagya Tilting Wet Grinder 10L', 'price' => 18490, 'sale_price' => 15990, 'stock' => 5, 'description' => 'Commercial 10-litre tilting wet grinder for restaurants and catering. Effortless batter in bulk.'],
+            ['category' => 'Sowbhagya Brand', 'name' => 'Sowbhagya Instant Rice Cooker 1.8L', 'price' => 2799, 'sale_price' => 2199, 'stock' => 50, 'description' => 'Reliable 1.8L automatic rice cooker with keep-warm mode and durable non-stick bowl.', 'is_featured' => true],
+            ['category' => 'Sowbhagya Brand', 'name' => 'Sowbhagya Induction Cooktop 2000W', 'price' => 3299, 'sale_price' => 2599, 'stock' => 28, 'description' => 'Energy-efficient 2000W induction cooktop with preset Indian menus and push-button controls.'],
+            ['category' => 'Sowbhagya Brand', 'name' => 'Sowbhagya Juicer Mixer Grinder', 'price' => 6290, 'stock' => 18, 'description' => 'Versatile juicer + mixer grinder combo with a powerful motor and multiple jars for every prep task.'],
+            ['category' => 'Cookware & Utensils', 'name' => 'Stainless Steel Cookware Set (5 Pcs)', 'price' => 3999, 'sale_price' => 3199, 'stock' => 22, 'description' => 'Tri-ply stainless cookware set — kadai, sauce pans and lids with cool-touch handles.', 'is_featured' => true],
+            ['category' => 'Cookware & Utensils', 'name' => 'Brass Serving Bowl / Handi (Medium)', 'price' => 1599, 'stock' => 30, 'description' => 'Traditional brass serving handi with tin lining, ideal for authentic serving and gifting.'],
+            ['category' => 'Cookware & Utensils', 'name' => 'Non-Stick Dosa Tawa 30cm', 'price' => 1199, 'sale_price' => 899, 'stock' => 45, 'description' => 'Wide 30cm non-stick dosa tawa with even heat distribution for crisp, restaurant-style dosas.'],
+            ['category' => 'Temple Items', 'name' => 'Brass Wall-Hanging Bell (Ghanti)', 'price' => 899, 'stock' => 38, 'description' => 'Melodious solid-brass temple bell with ornate detailing for your pooja room entrance.'],
         ];
 
         foreach ($products as $p) {
@@ -77,7 +82,7 @@ class DatabaseSeeder extends Seeder
                 'name' => $p['name'],
                 'slug' => Str::slug($p['name']),
                 'description' => $p['description'],
-                'short_description' => substr($p['description'], 0, 80),
+                'short_description' => Str::limit($p['description'], 80),
                 'price' => $p['price'],
                 'sale_price' => $p['sale_price'] ?? null,
                 'stock' => $p['stock'],

@@ -65,7 +65,7 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <span class="text-sm font-bold text-stone-800">${{ number_format($order->total, 2) }}</span>
+                                    <span class="text-sm font-bold text-stone-800">₹{{ number_format($order->total, 2) }}</span>
                                 </td>
                                 <td class="px-6 py-4 text-right">
                                     <a href="{{ route('customer.orders.show', $order) }}" class="inline-flex items-center px-3 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 text-sm font-medium rounded-lg transition">

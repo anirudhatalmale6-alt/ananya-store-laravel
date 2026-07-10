@@ -40,7 +40,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-sm font-medium text-gray-500">Total Revenue</p>
-                    <p class="text-3xl font-bold text-gray-900 mt-1">${{ number_format($totalRevenue, 2) }}</p>
+                    <p class="text-3xl font-bold text-gray-900 mt-1">₹{{ number_format($totalRevenue, 2) }}</p>
                 </div>
                 <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
                     <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,7 +104,7 @@
                                         {{ ucfirst($order->status) }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-gray-900 font-medium">${{ number_format($order->total, 2) }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-gray-900 font-medium">₹{{ number_format($order->total, 2) }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <a href="{{ route('admin.orders.show', $order) }}" class="text-indigo-600 hover:text-indigo-700 font-medium">View</a>
                                 </td>

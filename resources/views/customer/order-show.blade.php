@@ -76,7 +76,7 @@
         </div>
         <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-4">
             <p class="text-xs text-stone-500 font-medium uppercase tracking-wider">Order Total</p>
-            <p class="text-xl font-bold text-amber-700 mt-1">${{ number_format($order->total, 2) }}</p>
+            <p class="text-xl font-bold text-amber-700 mt-1">₹{{ number_format($order->total, 2) }}</p>
         </div>
     </div>
 
@@ -106,11 +106,11 @@
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-semibold text-stone-800">{{ $item->product_name }}</p>
                                 <p class="text-xs text-stone-500 mt-0.5">
-                                    ${{ number_format($item->price, 2) }} x {{ $item->quantity }}
+                                    ₹{{ number_format($item->price, 2) }} x {{ $item->quantity }}
                                 </p>
                             </div>
                             <div class="text-right shrink-0">
-                                <p class="text-sm font-bold text-stone-800">${{ number_format($item->total, 2) }}</p>
+                                <p class="text-sm font-bold text-stone-800">₹{{ number_format($item->total, 2) }}</p>
                             </div>
                         </div>
                     @endforeach
@@ -121,22 +121,22 @@
                     <div class="space-y-2 text-sm max-w-xs ml-auto">
                         <div class="flex justify-between text-stone-600">
                             <span>Subtotal</span>
-                            <span>${{ number_format($order->subtotal, 2) }}</span>
+                            <span>₹{{ number_format($order->subtotal, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-stone-600">
                             <span>Tax</span>
-                            <span>${{ number_format($order->tax, 2) }}</span>
+                            <span>₹{{ number_format($order->tax, 2) }}</span>
                         </div>
                         @if($order->shipping_cost > 0)
                             <div class="flex justify-between text-stone-600">
                                 <span>Shipping</span>
-                                <span>${{ number_format($order->shipping_cost, 2) }}</span>
+                                <span>₹{{ number_format($order->shipping_cost, 2) }}</span>
                             </div>
                         @endif
                         <hr class="border-stone-200">
                         <div class="flex justify-between font-bold text-base text-stone-800 pt-1">
                             <span>Total</span>
-                            <span class="text-amber-700">${{ number_format($order->total, 2) }}</span>
+                            <span class="text-amber-700">₹{{ number_format($order->total, 2) }}</span>
                         </div>
                     </div>
                 </div>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Cart;
 use App\Models\Order;
+use App\Services\OrderMailer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -100,8 +101,12 @@ class CheckoutController extends Controller
             return $order;
         });
 
+        // Fire order-confirmation emails to the customer and the administrator
+        // (native PHP mail — failures are logged, never block the checkout).
+        app(OrderMailer::class)->orderPlaced($order);
+
         return redirect()->route('checkout.confirmation', $order)
-            ->with('success', 'Order placed successfully!');
+            ->with('success', 'Order placed successfully! A confirmation email is on its way.');
     }
 
     public function confirmation(Order $order): View

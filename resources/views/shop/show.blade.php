@@ -74,14 +74,14 @@
             {{-- Price --}}
             <div class="mt-4 flex items-baseline gap-3">
                 @if($product->sale_price)
-                    <span class="text-3xl font-bold text-amber-700">${{ number_format($product->sale_price, 2) }}</span>
-                    <span class="text-xl text-stone-400 line-through">${{ number_format($product->price, 2) }}</span>
+                    <span class="text-3xl font-bold text-amber-700">₹{{ number_format($product->sale_price, 2) }}</span>
+                    <span class="text-xl text-stone-400 line-through">₹{{ number_format($product->price, 2) }}</span>
                     @php
                         $discount = round((($product->price - $product->sale_price) / $product->price) * 100);
                     @endphp
                     <span class="bg-red-100 text-red-700 text-sm font-semibold px-2 py-0.5 rounded-full">-{{ $discount }}%</span>
                 @else
-                    <span class="text-3xl font-bold text-stone-800">${{ number_format($product->price, 2) }}</span>
+                    <span class="text-3xl font-bold text-stone-800">₹{{ number_format($product->price, 2) }}</span>
                 @endif
             </div>
 
@@ -183,10 +183,10 @@
                             </h3>
                             <div class="mt-2 flex items-center gap-2">
                                 @if($related->sale_price)
-                                    <span class="text-lg font-bold text-amber-700">${{ number_format($related->sale_price, 2) }}</span>
-                                    <span class="text-sm text-stone-400 line-through">${{ number_format($related->price, 2) }}</span>
+                                    <span class="text-lg font-bold text-amber-700">₹{{ number_format($related->sale_price, 2) }}</span>
+                                    <span class="text-sm text-stone-400 line-through">₹{{ number_format($related->price, 2) }}</span>
                                 @else
-                                    <span class="text-lg font-bold text-stone-800">${{ number_format($related->price, 2) }}</span>
+                                    <span class="text-lg font-bold text-stone-800">₹{{ number_format($related->price, 2) }}</span>
                                 @endif
                             </div>
                             <form action="{{ route('cart.add') }}" method="POST" class="mt-3">

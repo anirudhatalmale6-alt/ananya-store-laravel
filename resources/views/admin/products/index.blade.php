@@ -77,10 +77,10 @@
                             <td class="px-6 py-4 whitespace-nowrap text-gray-600">{{ $product->category->name ?? '-' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-gray-900">
                                 @if($product->sale_price)
-                                    <span class="line-through text-gray-400 mr-1">${{ number_format($product->price, 2) }}</span>
-                                    <span class="text-red-600 font-medium">${{ number_format($product->sale_price, 2) }}</span>
+                                    <span class="line-through text-gray-400 mr-1">₹{{ number_format($product->price, 2) }}</span>
+                                    <span class="text-red-600 font-medium">₹{{ number_format($product->sale_price, 2) }}</span>
                                 @else
-                                    ${{ number_format($product->price, 2) }}
+                                    ₹{{ number_format($product->price, 2) }}
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">

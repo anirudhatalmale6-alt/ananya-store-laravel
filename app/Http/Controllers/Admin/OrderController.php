@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Order;
+use App\Services\OrderMailer;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -40,16 +41,23 @@ class OrderController extends Controller
     /**
      * Update the status of the specified order.
      */
-    public function updateStatus(Request $request, Order $order)
+    public function updateStatus(Request $request, Order $order, OrderMailer $mailer)
     {
         $validated = $request->validate([
             'status' => 'required|in:pending,processing,shipped,delivered,cancelled',
+            'note'   => 'nullable|string|max:1000',
         ]);
 
+        $previousStatus = $order->status;
         $order->update(['status' => $validated['status']]);
+
+        // Notify the customer + admin of the status change (native PHP mail).
+        if ($previousStatus !== $validated['status'] || ! empty($validated['note'])) {
+            $mailer->statusChanged($order->fresh(), $previousStatus, $validated['note'] ?? null);
+        }
 
         return redirect()
             ->back()
-            ->with('success', 'Order status updated to "' . $validated['status'] . '" successfully.');
+            ->with('success', 'Order status updated to "' . $validated['status'] . '". Customer & admin notified by email.');
     }
 }

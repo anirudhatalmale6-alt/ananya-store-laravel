@@ -49,7 +49,7 @@ class Order extends Model
         static::creating(function (Order $order) {
             if (empty($order->order_number)) {
                 $latest = static::query()->latest('id')->value('id') ?? 0;
-                $order->order_number = 'ORD-' . str_pad($latest + 1, 6, '0', STR_PAD_LEFT);
+                $order->order_number = 'ANZ-' . str_pad($latest + 1043, 4, '0', STR_PAD_LEFT);
             }
         });
     }

@@ -140,7 +140,7 @@
                                         {{ ucfirst($order->status) }}
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 text-sm font-semibold text-stone-800 text-right">${{ number_format($order->total, 2) }}</td>
+                                <td class="px-6 py-4 text-sm font-semibold text-stone-800 text-right">₹{{ number_format($order->total, 2) }}</td>
                                 <td class="px-6 py-4 text-right">
                                     <a href="{{ route('customer.orders.show', $order) }}" class="text-amber-700 hover:text-amber-800 text-sm font-medium transition">View</a>
                                 </td>

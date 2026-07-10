@@ -73,7 +73,7 @@
                                     {{ ucfirst($order->payment_status ?? 'N/A') }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">${{ number_format($order->total, 2) }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">₹{{ number_format($order->total, 2) }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <a href="{{ route('admin.orders.show', $order) }}" class="text-indigo-600 hover:text-indigo-700 font-medium">View</a>
                             </td>

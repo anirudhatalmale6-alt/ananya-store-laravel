@@ -86,13 +86,13 @@
                     </div>
                     <div>
                         <dt class="text-sm font-medium text-gray-500">Price</dt>
-                        <dd class="mt-1 text-sm text-gray-900">${{ number_format($product->price, 2) }}</dd>
+                        <dd class="mt-1 text-sm text-gray-900">₹{{ number_format($product->price, 2) }}</dd>
                     </div>
                     <div>
                         <dt class="text-sm font-medium text-gray-500">Sale Price</dt>
                         <dd class="mt-1 text-sm text-gray-900">
                             @if($product->sale_price)
-                                <span class="text-red-600 font-medium">${{ number_format($product->sale_price, 2) }}</span>
+                                <span class="text-red-600 font-medium">₹{{ number_format($product->sale_price, 2) }}</span>
                             @else
                                 -
                             @endif

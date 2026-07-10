@@ -28,7 +28,13 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // Administrators always land on the Admin Dashboard after login.
+        if (Auth::user()->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        // Other users go to their intended destination, then their account dashboard.
+        return redirect()->intended(route('customer.dashboard', absolute: false));
     }
 
     /**

@@ -28,7 +28,7 @@
                             <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">{{ $customer->name }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-gray-600">{{ $customer->email }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-gray-600">{{ $customer->orders_count }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">${{ number_format($customer->orders_sum_total ?? 0, 2) }}</td>
+                            <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">₹{{ number_format($customer->orders_sum_total ?? 0, 2) }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-gray-600">{{ $customer->created_at->format('M d, Y') }}</td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 <a href="{{ route('admin.customers.show', $customer) }}" class="text-indigo-600 hover:text-indigo-700 font-medium">View</a>

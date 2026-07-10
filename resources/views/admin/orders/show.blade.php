@@ -18,21 +18,27 @@
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
                     <h3 class="text-sm font-medium text-gray-500 uppercase tracking-wider">Order Information</h3>
-                    <form action="{{ route('admin.orders.update-status', $order) }}" method="POST" class="flex items-center space-x-2">
+                    <form action="{{ route('admin.orders.update-status', $order) }}" method="POST" class="flex flex-col sm:flex-row sm:items-start gap-2">
                         @csrf
                         @method('PATCH')
-                        <select name="status"
-                                class="rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm">
-                            @foreach(['pending', 'processing', 'shipped', 'delivered', 'cancelled'] as $status)
-                                <option value="{{ $status }}" {{ $order->status === $status ? 'selected' : '' }}>
-                                    {{ ucfirst($status) }}
-                                </option>
-                            @endforeach
-                        </select>
-                        <button type="submit"
-                                class="inline-flex items-center px-3 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors">
-                            Update
-                        </button>
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center gap-2">
+                                <select name="status"
+                                        class="rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm">
+                                    @foreach(['pending', 'processing', 'shipped', 'delivered', 'cancelled'] as $status)
+                                        <option value="{{ $status }}" {{ $order->status === $status ? 'selected' : '' }}>
+                                            {{ ucfirst($status) }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <button type="submit"
+                                        class="inline-flex items-center px-3 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors">
+                                    Update
+                                </button>
+                            </div>
+                            <input type="text" name="note" maxlength="1000" placeholder="Optional remark (e.g. courier + tracking #) — included in the email"
+                                   class="rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs w-full sm:w-80">
+                        </div>
                     </form>
                 </div>
 
@@ -112,8 +118,8 @@
                                         </div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-gray-600">{{ $item->quantity }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap text-gray-600">${{ number_format($item->price, 2) }}</td>
-                                    <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">${{ number_format($item->total, 2) }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-gray-600">₹{{ number_format($item->price, 2) }}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap font-medium text-gray-900">₹{{ number_format($item->total, 2) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -125,19 +131,19 @@
                     <div class="flex flex-col items-end space-y-2">
                         <div class="flex justify-between w-full max-w-xs text-sm">
                             <span class="text-gray-500">Subtotal</span>
-                            <span class="text-gray-900">${{ number_format($order->subtotal, 2) }}</span>
+                            <span class="text-gray-900">₹{{ number_format($order->subtotal, 2) }}</span>
                         </div>
                         <div class="flex justify-between w-full max-w-xs text-sm">
                             <span class="text-gray-500">Tax</span>
-                            <span class="text-gray-900">${{ number_format($order->tax, 2) }}</span>
+                            <span class="text-gray-900">₹{{ number_format($order->tax, 2) }}</span>
                         </div>
                         <div class="flex justify-between w-full max-w-xs text-sm">
                             <span class="text-gray-500">Shipping</span>
-                            <span class="text-gray-900">${{ number_format($order->shipping_cost, 2) }}</span>
+                            <span class="text-gray-900">₹{{ number_format($order->shipping_cost, 2) }}</span>
                         </div>
                         <div class="flex justify-between w-full max-w-xs text-sm font-bold border-t border-gray-200 pt-2">
                             <span class="text-gray-900">Total</span>
-                            <span class="text-gray-900">${{ number_format($order->total, 2) }}</span>
+                            <span class="text-gray-900">₹{{ number_format($order->total, 2) }}</span>
                         </div>
                     </div>
                 </div>

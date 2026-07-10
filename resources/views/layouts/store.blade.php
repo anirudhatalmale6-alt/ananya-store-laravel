@@ -67,15 +67,8 @@
         <div class="flex items-center gap-6 h-24">
 
             {{-- Logo --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0">
-                <span class="relative flex items-center justify-center w-14 h-14 rounded-full border-2 border-gold bg-white shadow-sm">
-                    <span class="absolute inset-1 rounded-full border border-gold/40"></span>
-                    <span class="font-serif text-2xl font-bold text-gold-dark">A</span>
-                </span>
-                <span class="leading-none">
-                    <span class="block font-serif text-3xl font-bold tracking-[0.2em] text-gold-dark">ANANYA</span>
-                    <span class="block text-[10px] tracking-[0.35em] text-maroon/70 mt-1 uppercase">Tradition &middot; Quality &middot; Trust</span>
-                </span>
+            <a href="{{ route('home') }}" class="flex items-center shrink-0">
+                <img src="{{ asset('img/logo-ananya.png') }}" alt="Ananya" class="h-14 w-auto max-w-[240px] object-contain">
             </a>
 
             {{-- Search --}}

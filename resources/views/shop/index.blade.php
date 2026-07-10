@@ -136,10 +136,10 @@
                                 {{-- Price --}}
                                 <div class="mt-2 flex items-center gap-2">
                                     @if($product->sale_price)
-                                        <span class="text-lg font-bold text-amber-700">${{ number_format($product->sale_price, 2) }}</span>
-                                        <span class="text-sm text-stone-400 line-through">${{ number_format($product->price, 2) }}</span>
+                                        <span class="text-lg font-bold text-amber-700">₹{{ number_format($product->sale_price, 2) }}</span>
+                                        <span class="text-sm text-stone-400 line-through">₹{{ number_format($product->price, 2) }}</span>
                                     @else
-                                        <span class="text-lg font-bold text-stone-800">${{ number_format($product->price, 2) }}</span>
+                                        <span class="text-lg font-bold text-stone-800">₹{{ number_format($product->price, 2) }}</span>
                                     @endif
                                 </div>
 
